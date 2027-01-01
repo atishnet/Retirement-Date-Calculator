@@ -1,24 +1,18 @@
-import datetime
+from datetime import date
 
-def age_calculator():
-    print("\nYou will be retired in: ",y+gy,"Years, ",m, "Months, ",d,"Days\n")
-    print("Total job duration in your hand from now : ", y+gy-cy,"Years,",m-cm, "Months",abs(d-cd), "Days\n")
-    print("Thank You.")
-while True:
-    #birth_date=int(input("Enter your date of birth in format of dd/mm/yyyy:"))
-    y=int(input("Enter Your Birth Year:"))
-    m=int(input("Enter Your Birth Month Number:"))
-    d=int(input("Enter Your Birth Day:"))
-    gy=int(input("Enter your Government approved service duration in years: "))
+def calculate_retirement(birth_date: date, service_years: int, today: date | None = None):
+    today = today or date.today()
+    retirement_date = date(birth_date.year + service_years, birth_date.month, birth_date.day)
+    remaining_days = (retirement_date - today).days
+    return retirement_date, remaining_days
 
-    import datetime
+if __name__ == "__main__":
+    y = int(input("Enter Your Birth Year: "))
+    m = int(input("Enter Your Birth Month Number (1-12): "))
+    d = int(input("Enter Your Birth Day (1-31): "))
+    gy = int(input("Enter Government approved service duration in years: "))
 
-    today = str(datetime.datetime.today())
-    #print(today)
-    cy=int(today[0:4])
-    cm=int(today[5:7])
-    cd=int(today[8:10])
-
-    age_calculator()
-    break
+    ret_date, rem_days = calculate_retirement(date(y, m, d), gy)
+    print(f"\nEstimated Retirement Date: {ret_date}")
+    print(f"Remaining days from today: {rem_days}")
 
